@@ -1,0 +1,61 @@
+
+<view class="container">
+  <view wx:if="{{!loggedIn}}" class="login-form">
+    <text class="login-title">管理员登录</text>
+    
+    <view wx:if="{{error}}" class="error-message">
+      {{error}}
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">用户名</text>
+      <input 
+        class="form-input" 
+        placeholder="请输入用户名" 
+        value="{{username}}" 
+        bindinput="onUsernameInput"
+      />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">密码</text>
+      <input 
+        class="form-input" 
+        type="password" 
+        placeholder="请输入密码" 
+        value="{{password}}" 
+        bindinput="onPasswordInput"
+      />
+    </view>
+
+    <button class="login-btn" bindtap="handleLogin" loading="{{loading}}">
+      {{loading ? '登录中...' : '登录'}}
+    </button>
+
+    <view class="register-link" bindtap="goToRegister">
+      <text class="link-text">还没有账号？立即注册</text>
+    </view>
+  </view>
+
+  <view wx:else class="admin-panel">
+    <view class="panel-header">
+      <text class="panel-title">管理后台</text>
+      <button class="logout-btn" bindtap="handleLogout">退出</button>
+    </view>
+
+    <view class="menu-list">
+      <view class="menu-item" bindtap="goToCreateArticle">
+        <text class="menu-icon">✏️</text>
+        <text class="menu-text">新建文章</text>
+      </view>
+      <view class="menu-item" bindtap="goToArticleList">
+        <text class="menu-icon">📝</text>
+        <text class="menu-text">文章管理</text>
+      </view>
+      <view class="menu-item" bindtap="goToCategoryList">
+        <text class="menu-icon">📁</text>
+        <text class="menu-text">分类管理</text>
+      </view>
+    </view>
+  </view>
+</view>

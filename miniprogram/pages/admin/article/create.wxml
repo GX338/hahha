@@ -1,0 +1,75 @@
+
+<view class="container">
+  <view class="form-card">
+    <text class="form-title">新建文章</text>
+
+    <view wx:if="{{error}}" class="error-message">
+      {{error}}
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">标题 <text class="required">*</text></text>
+      <input 
+        class="form-input" 
+        placeholder="请输入文章标题" 
+        value="{{formData.title}}" 
+        bindinput="onTitleInput"
+      />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">分类</text>
+      <picker mode="selector" range="{{categoryNames}}" range-key="name" bindchange="onCategoryChange">
+        <view class="picker-view">
+          {{selectedCategory || '请选择分类'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">摘要</text>
+      <textarea 
+        class="form-textarea" 
+        placeholder="请输入文章摘要" 
+        value="{{formData.summary}}" 
+        bindinput="onSummaryInput"
+      />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">内容 <text class="required">*</text></text>
+      <textarea 
+        class="form-textarea" 
+        placeholder="请输入文章内容" 
+        value="{{formData.content}}" 
+        bindinput="onContentInput"
+      />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">封面图片URL</text>
+      <input 
+        class="form-input" 
+        placeholder="请输入图片URL" 
+        value="{{formData.coverImage}}" 
+        bindinput="onCoverImageInput"
+      />
+    </view>
+
+    <view class="form-group">
+      <view class="checkbox-group" bindtap="togglePublished">
+        <view class="checkbox {{formData.published ? 'checked' : ''}}">
+          <text wx:if="{{formData.published}}">✓</text>
+        </view>
+        <text class="checkbox-label">发布文章</text>
+      </view>
+    </view>
+
+    <view class="form-actions">
+      <button class="btn-cancel" bindtap="goBack">取消</button>
+      <button class="btn-submit" bindtap="handleSubmit" loading="{{loading}}">
+        {{loading ? '提交中...' : '提交'}}
+      </button>
+    </view>
+  </view>
+</view>

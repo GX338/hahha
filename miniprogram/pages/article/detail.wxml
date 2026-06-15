@@ -1,0 +1,33 @@
+
+<view wx:if="{{loading}}" class="loading">
+  <view class="loading-icon"></view>
+  <text class="loading-text">加载中...</text>
+</view>
+
+<view wx:else class="container">
+  <view class="article-header">
+    <text class="article-title">{{article.title}}</text>
+    <view class="article-meta">
+      <text class="meta-item">{{article.author.username}}</text>
+      <text class="meta-item">{{formatDate(article.createdAt)}}</text>
+    </view>
+    <view wx:if="{{article.category}}" class="category-tag">{{article.category.name}}</view>
+  </view>
+
+  <image wx:if="{{article.coverImage}}" src="{{article.coverImage}}" class="cover-image" mode="widthFix" />
+
+  <view class="article-stats">
+    <view class="stat-item">
+      <text class="stat-icon">👁️</text>
+      <text class="stat-value">{{article.views}}</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-icon">❤️</text>
+      <text class="stat-value">{{article.likes}}</text>
+    </view>
+  </view>
+
+  <view class="article-content">
+    <rich-text nodes="{{article.content}}"></rich-text>
+  </view>
+</view>

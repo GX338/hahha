@@ -1,0 +1,42 @@
+
+{
+  "pages": [
+    "pages/index/index",
+    "pages/article/detail",
+    "pages/category/index",
+    "pages/profile/index",
+    "pages/admin/index",
+    "pages/register/index",
+    "pages/admin/article/create",
+    "pages/admin/article/edit",
+    "pages/admin/article/list",
+    "pages/admin/category/list"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "My Blog",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#0ea5e9",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/category/index",
+        "text": "分类"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,37 @@
+
+<view class="container">
+  <view class="form-card">
+    <text class="form-title">{{isEdit ? '编辑分类' : '新建分类'}}</text>
+
+    <view wx:if="{{error}}" class="error-message">
+      {{error}}
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">名称 <text class="required">*</text></text>
+      <input 
+        class="form-input" 
+        placeholder="请输入分类名称" 
+        value="{{formData.name}}" 
+        bindinput="onNameInput"
+      />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">描述</text>
+      <textarea 
+        class="form-textarea" 
+        placeholder="请输入分类描述" 
+        value="{{formData.description}}" 
+        bindinput="onDescriptionInput"
+      />
+    </view>
+
+    <view class="form-actions">
+      <button class="btn-cancel" bindtap="goBack">取消</button>
+      <button class="btn-submit" bindtap="handleSubmit" loading="{{loading}}">
+        {{loading ? '提交中...' : (isEdit ? '更新' : '创建')}}
+      </button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,42 @@
+
+<view class="container">
+  <view class="list-header">
+    <text class="list-title">文章列表</text>
+    <button class="add-btn" bindtap="goToCreate">+</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">
+    <view class="loading-icon"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view wx:else class="article-list">
+    <view 
+      wx:for="{{articles}}" 
+      wx:key="id" 
+      class="article-item"
+    >
+      <view class="article-info" bindtap="goToEdit" data-id="{{item.id}}">
+        <text class="article-title">{{item.title}}</text>
+        <view class="article-meta">
+          <text class="meta-item">{{item.author.username}}</text>
+          <text class="meta-item">{{formatDate(item.createdAt)}}</text>
+        </view>
+        <view class="article-tags">
+          <text wx:if="{{item.category}}" class="tag category">{{item.category.name}}</text>
+          <text class="tag {{item.published ? 'published' : 'draft'}}">
+            {{item.published ? '已发布' : '草稿'}}
+          </text>
+        </view>
+      </view>
+      <view class="article-actions">
+        <button class="action-btn edit" bindtap="goToEdit" data-id="{{item.id}}">编辑</button>
+        <button class="action-btn delete" bindtap="handleDelete" data-id="{{item.id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading && articles.length === 0}}" class="empty">
+    <text class="empty-text">暂无文章</text>
+  </view>
+</view>

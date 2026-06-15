@@ -1,0 +1,111 @@
+<view class="container">
+  <view class="decor-bg">
+    <view class="decor-circle decor-circle-1"></view>
+    <view class="decor-circle decor-circle-2"></view>
+    <view class="decor-circle decor-circle-3"></view>
+  </view>
+  
+  <view class="header">
+    <view class="header-left">
+      <text class="logo">📝 My Blog</text>
+      <text class="logo-sub">分享生活，记录成长</text>
+    </view>
+    <view class="header-right">
+      <button class="login-btn" bindtap="goToAdmin">🎛️ 管理</button>
+    </view>
+  </view>
+
+  <view class="stats-card glass">
+    <view class="stat-item">
+      <text class="stat-value">{{articles.length}}</text>
+      <text class="stat-label">文章</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{categories.length}}</text>
+      <text class="stat-label">分类</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{totalViews}}</text>
+      <text class="stat-label">阅读量</text>
+    </view>
+  </view>
+
+  <view class="search-bar">
+    <input 
+      class="search-input" 
+      placeholder="🔍 搜索文章..." 
+      value="{{searchText}}"
+      bindinput="onSearchInput"
+    />
+  </view>
+
+  <view class="category-tabs">
+    <scroll-view scroll-x class="tabs-scroll">
+      <view class="tabs">
+        <view 
+          class="tab {{currentTab === 0 ? 'active' : ''}}" 
+          bindtap="switchTab" 
+          data-index="0"
+        >
+          📚 全部
+        </view>
+        <view 
+          wx:for="{{categories}}" 
+          wx:key="id"
+          class="tab {{currentTab === item.id ? 'active' : ''}}" 
+          bindtap="switchTab" 
+          data-index="{{item.id}}"
+        >
+          {{item.name}}
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="article-list">
+    <view 
+      wx:for="{{articles}}" 
+      wx:key="id" 
+      class="article-card"
+      bindtap="goToArticle"
+      data-id="{{item.id}}"
+    >
+      <image wx:if="{{item.coverImage}}" src="{{item.coverImage}}" class="cover-image" mode="aspectFill" />
+      <view wx:else class="cover-placeholder">
+        <text class="placeholder-icon">✏️</text>
+      </view>
+      <view class="article-content">
+        <view class="article-tags">
+          <view wx:if="{{item.category}}" class="category-tag">{{item.category.name}}</view>
+          <view wx:if="{{item.published}}" class="status-tag published">✅ 已发布</view>
+          <view wx:else class="status-tag draft">📝 草稿</view>
+        </view>
+        <text class="article-title">{{item.title}}</text>
+        <text class="article-summary">{{item.summary || item.content.slice(0, 100) + '...'}}</text>
+        <view class="article-meta">
+          <view class="author-info">
+            <view class="author-avatar">{{item.author.username.charAt(0).toUpperCase()}}</view>
+            <text class="author-name">{{item.author.username}}</text>
+          </view>
+          <view class="meta-info">
+            <text class="meta-item">📅 {{formatDate(item.createdAt)}}</text>
+            <text class="meta-item">👁️ {{item.views}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">
+    <view class="loading-icon"></view>
+    <text class="loading-text">正在加载...</text>
+  </view>
+
+  <view wx:if="{{!loading && articles.length === 0}}" class="empty">
+    <text class="empty-icon">📭</text>
+    <text class="empty-text">暂无文章</text>
+    <text class="empty-hint">快来发布第一篇文章吧！</text>
+  </view>
+</view>
